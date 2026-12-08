@@ -1,0 +1,146 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the ipTIME router",
+        "description": "Use the address and admin account of the router's web page. The captcha on the admin login must be turned off, or set to appear only after repeated failures.",
+        "data": {
+          "host": "Router address",
+          "username": "Admin username",
+          "password": "Admin password"
+        },
+        "data_description": {
+          "host": "For example 192.168.0.1. Add https:// only if the admin page uses HTTPS."
+        }
+      },
+      "devices": {
+        "title": "Choose devices to track",
+        "description": "{count} wireless devices are connected right now. Pick the phones whose presence you want to track. Each one becomes a tracked device named 'host name (MAC address)'; its name and MAC addresses can be changed later under the tracked device. iPhones and Android phones usually show a random address that differs for every Wi-Fi network (SSID), not the hardware address.",
+        "data": {
+          "tracked_devices": "Connected devices",
+          "manual_macs": "Other MAC addresses"
+        },
+        "data_description": {
+          "manual_macs": "Devices that are not connected now. Separate several addresses with commas."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in to the router again",
+        "description": "The router at {host} no longer accepts the saved account.",
+        "data": {
+          "username": "Admin username",
+          "password": "Admin password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the router. Check the address.",
+      "invalid_auth": "The router rejected the username or password. A captcha on the admin login also causes this.",
+      "captcha_required": "The router asks for a captcha. Turn it off in the router's admin settings, or set it to appear only after repeated failures.",
+      "unsupported_response": "The router answered in an unexpected way. The Home Assistant log has the details.",
+      "invalid_host": "This is not a valid router address.",
+      "invalid_mac": "One of the MAC addresses is not valid.",
+      "no_devices": "Choose at least one device.",
+      "unknown": "Unexpected error. The Home Assistant log has the details."
+    },
+    "abort": {
+      "already_configured": "This router is already set up.",
+      "reauth_successful": "The router accepted the account."
+    }
+  },
+  "config_subentries": {
+    "device": {
+      "entry_type": "Tracked device",
+      "initiate_flow": {
+        "user": "Add tracked device",
+        "reconfigure": "Change tracked device"
+      },
+      "step": {
+        "user": {
+          "title": "Add tracked device",
+          "description": "Add one phone. Phones that use a different MAC address on every Wi-Fi network (SSID), such as iPhones and Android phones, need all of those addresses. The phone is home while any of them is connected.",
+          "data": {
+            "name": "Name",
+            "macs": "Connected devices",
+            "manual_macs": "Other MAC addresses"
+          },
+          "data_description": {
+            "name": "Leave empty to use 'host name (MAC address)'.",
+            "macs": "Connected devices that no other tracked device uses.",
+            "manual_macs": "Addresses that are not connected now. Separate several addresses with commas."
+          }
+        },
+        "reconfigure": {
+          "title": "Change tracked device",
+          "description": "Change the name and MAC addresses of this phone. Add the address it uses on another Wi-Fi network (SSID) to keep it home when it moves there.",
+          "data": {
+            "name": "Name",
+            "macs": "MAC addresses",
+            "manual_macs": "Other MAC addresses"
+          },
+          "data_description": {
+            "name": "Leave empty to use 'host name (MAC address)'.",
+            "macs": "Clear an address to remove it from this phone.",
+            "manual_macs": "Addresses that are not connected now. Separate several addresses with commas."
+          }
+        }
+      },
+      "error": {
+        "invalid_mac": "One of the MAC addresses is not valid.",
+        "no_devices": "Choose or enter at least one MAC address.",
+        "mac_in_use": "One of the MAC addresses already belongs to another tracked device."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ipTIME Tracker options",
+        "description": "Tracked devices are added, changed and deleted under the integration's tracked devices.",
+        "data": {
+          "scan_interval": "Polling interval",
+          "consider_home": "Away delay",
+          "rssi_threshold": "Weakest signal counted as home",
+          "ui_mode": "Admin interface"
+        },
+        "data_description": {
+          "scan_interval": "Seconds between reads of the router's client list.",
+          "consider_home": "Seconds all MAC addresses of a phone must be missing before it is marked away.",
+          "rssi_threshold": "Devices with a weaker signal are treated as missing. 0 turns this off. Only the new admin interface and EasyMesh report signal strength.",
+          "ui_mode": "Leave on automatic unless the log shows the wrong interface."
+        }
+      }
+    }
+  },
+  "selector": {
+    "ui_mode": {
+      "options": {
+        "auto": "Automatic",
+        "new": "New web interface",
+        "mobile": "Mobile interface",
+        "legacy": "Classic interface"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "The router rejected the admin account."
+    },
+    "captcha_required": {
+      "message": "The router asks for a captcha, so Home Assistant cannot log in."
+    },
+    "update_failed": {
+      "message": "Could not read the router's client list: {error}"
+    }
+  },
+  "issues": {
+    "deprecated_yaml": {
+      "title": "The ipTIME Tracker YAML configuration was imported",
+      "description": "The ipTIME Tracker configuration in configuration.yaml was imported and is now managed under Settings > Devices & services. The imported trackers have new entity IDs; update automations and people that use the old `device_tracker.iptime_…` entities.\n\nRemove the `platform: iptime_tracker` entry under `device_tracker:` from configuration.yaml, remove the old `iptime_…` entries from known_devices.yaml and restart Home Assistant to fix this issue. YAML device trackers stop working in Home Assistant 2027.5."
+    },
+    "yaml_import_failed": {
+      "title": "The ipTIME Tracker YAML configuration could not be imported",
+      "description": "The ipTIME Tracker configuration in configuration.yaml for {host} could not be imported. The reason is in the Home Assistant log. It is tried again at the next restart.\n\nTo set it up by hand, add ipTIME Tracker under Settings > Devices & services, then remove the `platform: iptime_tracker` entry under `device_tracker:` from configuration.yaml and restart Home Assistant."
+    }
+  }
+}

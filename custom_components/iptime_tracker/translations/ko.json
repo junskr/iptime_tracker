@@ -1,0 +1,146 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ipTIME 공유기 연결",
+        "description": "공유기 관리페이지 주소와 관리자 계정을 입력하세요. 관리자 로그인의 문자열 입력(캡차)은 꺼 두거나, '3회 이상 로그인 실패 시 사용'으로 설정해야 합니다.",
+        "data": {
+          "host": "공유기 주소",
+          "username": "관리자 아이디",
+          "password": "관리자 비밀번호"
+        },
+        "data_description": {
+          "host": "예: 192.168.0.1. 관리페이지를 HTTPS로 쓸 때만 https://를 붙이세요."
+        }
+      },
+      "devices": {
+        "title": "추적할 기기 선택",
+        "description": "지금 무선으로 연결된 기기는 {count}대입니다. 재실을 확인할 휴대폰을 고르세요. 고른 기기마다 '기기 이름 (MAC 주소)' 이름의 추적 기기가 만들어지고, 이름과 MAC 주소는 나중에 추적 기기 항목에서 바꿀 수 있습니다. 아이폰과 안드로이드폰은 보통 하드웨어 주소가 아니라 Wi-Fi(SSID)마다 다른 임의 주소로 표시됩니다.",
+        "data": {
+          "tracked_devices": "연결된 기기",
+          "manual_macs": "다른 MAC 주소"
+        },
+        "data_description": {
+          "manual_macs": "지금 연결되지 않은 기기를 추가할 때 입력하세요. 여러 개는 쉼표로 구분합니다."
+        }
+      },
+      "reauth_confirm": {
+        "title": "공유기 다시 로그인",
+        "description": "{host} 공유기가 저장된 계정을 더 이상 받아들이지 않습니다.",
+        "data": {
+          "username": "관리자 아이디",
+          "password": "관리자 비밀번호"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "공유기에 연결할 수 없습니다. 주소를 확인하세요.",
+      "invalid_auth": "공유기가 아이디나 비밀번호를 거부했습니다. 관리자 로그인에 캡차가 켜져 있어도 이렇게 됩니다.",
+      "captcha_required": "공유기가 캡차 입력을 요구합니다. 관리자 설정에서 캡차를 끄거나 '3회 이상 로그인 실패 시 사용'으로 바꾸세요.",
+      "unsupported_response": "공유기 응답을 해석하지 못했습니다. 자세한 내용은 Home Assistant 로그에 있습니다.",
+      "invalid_host": "올바른 공유기 주소가 아닙니다.",
+      "invalid_mac": "올바르지 않은 MAC 주소가 있습니다.",
+      "no_devices": "기기를 하나 이상 선택하세요.",
+      "unknown": "예상하지 못한 오류입니다. 자세한 내용은 Home Assistant 로그에 있습니다."
+    },
+    "abort": {
+      "already_configured": "이미 설정된 공유기입니다.",
+      "reauth_successful": "공유기가 계정을 받아들였습니다."
+    }
+  },
+  "config_subentries": {
+    "device": {
+      "entry_type": "추적 기기",
+      "initiate_flow": {
+        "user": "추적 기기 추가",
+        "reconfigure": "추적 기기 변경"
+      },
+      "step": {
+        "user": {
+          "title": "추적 기기 추가",
+          "description": "휴대폰 한 대를 추가합니다. 아이폰·안드로이드폰처럼 Wi-Fi(SSID)마다 다른 MAC 주소를 쓰는 휴대폰은 그 주소를 모두 넣으세요. 그중 하나라도 연결돼 있으면 재실입니다.",
+          "data": {
+            "name": "이름",
+            "macs": "연결된 기기",
+            "manual_macs": "다른 MAC 주소"
+          },
+          "data_description": {
+            "name": "비워 두면 '기기 이름 (MAC 주소)'로 정합니다.",
+            "macs": "다른 추적 기기에 등록되지 않은, 지금 연결된 기기입니다.",
+            "manual_macs": "지금 연결되지 않은 주소를 입력하세요. 여러 개는 쉼표로 구분합니다."
+          }
+        },
+        "reconfigure": {
+          "title": "추적 기기 변경",
+          "description": "이 휴대폰의 이름과 MAC 주소를 바꿉니다. 다른 Wi-Fi(SSID)에서 쓰는 주소를 더하면, 그 Wi-Fi로 옮겨 가도 재실이 유지됩니다.",
+          "data": {
+            "name": "이름",
+            "macs": "MAC 주소",
+            "manual_macs": "다른 MAC 주소"
+          },
+          "data_description": {
+            "name": "비워 두면 '기기 이름 (MAC 주소)'로 정합니다.",
+            "macs": "체크를 풀면 그 주소는 이 휴대폰에서 빠집니다.",
+            "manual_macs": "지금 연결되지 않은 주소를 입력하세요. 여러 개는 쉼표로 구분합니다."
+          }
+        }
+      },
+      "error": {
+        "invalid_mac": "올바르지 않은 MAC 주소가 있습니다.",
+        "no_devices": "MAC 주소를 하나 이상 고르거나 입력하세요.",
+        "mac_in_use": "다른 추적 기기에 이미 등록된 MAC 주소가 있습니다."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ipTIME 재실 감지 옵션",
+        "description": "추적 기기의 추가·변경·삭제는 통합구성요소 화면의 추적 기기 항목에서 합니다.",
+        "data": {
+          "scan_interval": "조회 간격",
+          "consider_home": "외출 판정 유예",
+          "rssi_threshold": "재실로 인정할 최소 신호 세기",
+          "ui_mode": "관리페이지 방식"
+        },
+        "data_description": {
+          "scan_interval": "공유기의 접속 목록을 읽는 간격(초)입니다.",
+          "consider_home": "휴대폰의 MAC 주소가 모두 목록에서 사라진 뒤 외출로 판정하기까지 기다리는 시간(초)입니다.",
+          "rssi_threshold": "이보다 신호가 약하면 연결돼 있어도 없는 것으로 봅니다. 0이면 끕니다. 신호 세기는 신형 관리페이지와 EasyMesh에서만 제공됩니다.",
+          "ui_mode": "로그에 다른 방식으로 잡혔다고 나올 때만 바꾸세요."
+        }
+      }
+    }
+  },
+  "selector": {
+    "ui_mode": {
+      "options": {
+        "auto": "자동",
+        "new": "신형 관리페이지",
+        "mobile": "모바일 관리페이지",
+        "legacy": "구형 관리페이지"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "공유기가 관리자 계정을 거부했습니다."
+    },
+    "captcha_required": {
+      "message": "공유기가 캡차 입력을 요구해서 Home Assistant가 로그인할 수 없습니다."
+    },
+    "update_failed": {
+      "message": "공유기의 접속 목록을 읽지 못했습니다: {error}"
+    }
+  },
+  "issues": {
+    "deprecated_yaml": {
+      "title": "ipTIME Tracker의 YAML 설정을 옮겼습니다",
+      "description": "configuration.yaml의 ipTIME Tracker 설정을 가져왔습니다. 이제 설정 > 기기 및 서비스에서 관리합니다. 새 추적기는 엔티티 ID가 바뀌었으니, 예전 `device_tracker.iptime_…` 엔티티를 쓰는 자동화와 구성원(person)을 고치세요.\n\nconfiguration.yaml의 `device_tracker:` 아래 `platform: iptime_tracker` 항목과 known_devices.yaml의 예전 `iptime_…` 항목을 지운 뒤 Home Assistant를 다시 시작하면 이 알림이 사라집니다. YAML 방식 기기 추적기는 Home Assistant 2027.5부터 동작하지 않습니다."
+    },
+    "yaml_import_failed": {
+      "title": "ipTIME Tracker의 YAML 설정을 옮기지 못했습니다",
+      "description": "configuration.yaml에 있는 {host} 공유기 설정을 가져오지 못했습니다. 이유는 Home Assistant 로그에 있습니다. 다음에 다시 시작할 때 다시 시도합니다.\n\n직접 설정하려면 설정 > 기기 및 서비스에서 ipTIME Tracker를 추가한 뒤, configuration.yaml의 `device_tracker:` 아래 `platform: iptime_tracker` 항목을 지우고 Home Assistant를 다시 시작하세요."
+    }
+  }
+}
