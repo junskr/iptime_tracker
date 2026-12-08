@@ -1,26 +1,52 @@
-DOMAIN = 'iptime_tracker'
+"""Constants for the ipTIME Tracker integration."""
 
-CONF_URL = 'iptime_url'
-CONF_ID = 'iptime_id'
-CONF_PASSWORD = 'iptime_pw'
-CONF_TARGET = 'targets'
-CONF_NAME = 'name'
-CONF_MAC = 'mac'
-DEFAULT_INTERVAL = 5
-RSS_LIMIT = -81
+from __future__ import annotations
 
-HOSTINFO_URN = '/login/hostinfo2.cgi'
-LOGIN_URN = '/sess-bin/login_handler.cgi'
-LOGOUT_URN = '/sess-bin/login_session.cgi?logout=1'
-WLAN_2G_URN = '/sess-bin/timepro.cgi?tmenu=iframe&smenu=macauth_pcinfo_status&bssidx=0'
-WLAN_5G_URN = '/sess-bin/timepro.cgi?tmenu=iframe&smenu=macauth_pcinfo_status&bssidx=65536'
-MESH_URN = '/sess-bin/timepro.cgi?tmenu=wirelessconf&smenu=easymesh'
-M_LOGIN_URN = '/m_handler.cgi'
-M_LOGOUT_URN = '/m_login.cgi?logout=1'
-M_WLAN_2G_URN = '/cgi/iux_get.cgi?tmenu=wirelessconf&smenu=macauth&act=status&wlmode=2g&bssidx=0'
-M_WLAN_5G_URN = '/cgi/iux_get.cgi?tmenu=wirelessconf&smenu=macauth&act=status&wlmode=5g&bssidx=65536'
-M_MESH_URN = '/cgi/iux_get.cgi?tmenu=sysconf&smenu=info&act=status'
-MESH_STATION_URN = '/easymesh/api.cgi?key=topology'
-BETA_UI_URN = '/ui/'
-BETA_SERVICE_URN = '/cgi/service.cgi'
-TIME_OUT = 5
+from typing import Final
+
+DOMAIN: Final = "iptime_tracker"
+
+# Each tracked phone is a config subentry holding its name and MAC addresses.
+SUBENTRY_DEVICE: Final = "device"
+
+CONF_MACS: Final = "macs"
+CONF_TRACKED_DEVICES: Final = "tracked_devices"
+CONF_MANUAL_MACS: Final = "manual_macs"
+CONF_CONSIDER_HOME: Final = "consider_home"
+CONF_RSSI_THRESHOLD: Final = "rssi_threshold"
+CONF_UI_MODE: Final = "ui_mode"
+CONF_TARGETS: Final = "targets"
+
+# Keys of the YAML configuration of version 1.x, which is imported once.
+CONF_YAML_URL: Final = "iptime_url"
+CONF_YAML_ID: Final = "iptime_id"
+CONF_YAML_PASSWORD: Final = "iptime_pw"
+CONF_YAML_MAC: Final = "mac"
+
+UI_MODE_AUTO: Final = "auto"
+
+DEFAULT_HOST: Final = "192.168.0.1"
+DEFAULT_USERNAME: Final = "admin"
+
+# The defaults match version 1.x: poll every 5 seconds, count a phone as
+# away once it is missing for more than 5 seconds (the second missed poll)
+# and ignore stations whose signal is weaker than -81 dBm.
+
+# Seconds between polls of the router.
+DEFAULT_SCAN_INTERVAL: Final = 5
+MIN_SCAN_INTERVAL: Final = 5
+MAX_SCAN_INTERVAL: Final = 300
+
+# Seconds a device may be missing from the router before it counts as away.
+DEFAULT_CONSIDER_HOME: Final = 5
+MAX_CONSIDER_HOME: Final = 3600
+
+# Weakest signal (dBm) still counted as present; 0 turns the check off.
+DEFAULT_RSSI_THRESHOLD: Final = -81
+
+# Failed polls in a row that keep the last known state before the
+# trackers become unavailable.
+TOLERATED_FAILURES: Final = 3
+
+# Seconds to wait before polling again once failures are no longer tolerated.
+RETRY_AFTER_FAILURE: Final = 60

@@ -1,12 +1,12 @@
 {
-    "domain": "iptime_tracker",
-    "name": "ipTIME Tracker",
-    "documentation": "https://github.com/junskr/iptime_tracker",
-    "issue_tracker": "https://github.com/junskr/iptime_tracker/issues",
-    "codeowners": ["@junskr"],
-    "requirements": ["beautifulsoup4>=4.9.3"],
-    "dependencies": [],
-    "iot_class": "local_polling",
-    "version": "1.6.1",
-    "config_flow": false
-  }
+  "domain": "iptime_tracker",
+  "name": "ipTIME Tracker",
+  "codeowners": ["@junskr"],
+  "config_flow": true,
+  "documentation": "https://github.com/junskr/iptime_tracker",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/junskr/iptime_tracker/issues",
+  "requirements": [],
+  "version": "2.0.0"
+}

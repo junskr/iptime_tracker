@@ -1,6 +1,6 @@
 {
   "name": "[KR] ipTIME Tracker",
   "country": "KR",
-  "domains": ["device_tracker"],
+  "homeassistant": "2026.11.0",
   "render_readme": true
 }
